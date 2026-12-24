@@ -1,0 +1,28 @@
+name: Python CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install project
+        run: pip install .
+      - name: Compile Python sources
+        run: python -m compileall -q app
+      - name: Import application and verify MCP route
+        run: |
+          python - <<'PY'
+          from app.main import app
+          paths = {getattr(route, "path", "") for route in app.routes}
+          assert "/health" in paths, paths
+          assert "/mcp" in paths, paths
+          print("Application import and MCP mount verified.")
+          PY
