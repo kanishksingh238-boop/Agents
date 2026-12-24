@@ -4,7 +4,7 @@ from mcp.server.fastmcp import FastMCP
 from .config import settings
 from .store import add_record, get_records
 
-mcp = FastMCP("Gandham Shared Tools", stateless_http=True, json_response=True)
+mcp = FastMCP("Gandham Shared Tools", stateless_http=True, json_response=True, streamable_http_path="/")
 
 @mcp.tool()
 def system_status() -> dict:
